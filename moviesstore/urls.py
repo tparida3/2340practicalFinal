@@ -25,6 +25,7 @@ urlpatterns = [
     path('movies/', include('movies.urls')),
     path('accounts/', include('accounts.urls')),
     path('cart/', include('cart.urls')),
+    path("", include("petitions.urls")),
 ]
 
 urlpatterns += static(settings.MEDIA_URL,

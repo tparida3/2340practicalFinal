@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>Movie Petition</h1>
+
+    <a href = "{% url 'add_petition' %}" class="btn btn-primary">Add Petition</a>
+
+    <ul>
+        {% for petition in petitions %}
+        <li>
+            <strong>{{ petition.title }}</strong> - {{ petition.description|truncatewords:15 }}
+            Votes: {{ petition.voters.count }}
+        </li>
+
+        {% if user.is_authenticated %}
+        <form action="{% url 'vote_petition' petition.id %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Vote Yes</button>
+
+        </form>
+
+        {% endif %}
+
+        {% empty %}
+        <li>No petition yet. Be the first to add one!</li>
+        {% endfor %}
+    </ul>
+
+
+{% endblock %}
